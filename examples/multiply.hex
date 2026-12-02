@@ -1,0 +1,17 @@
+# x * y by repeated addition (3 * 5 = 15)
+1E  #  0: top:  LDA 14     ; x
+3C  #  1:       SUB 12     ; x - 1
+76  #  2:       JC 6       ; carry = no borrow, so x was >= 1: keep going
+1D  #  3:       LDA 13     ; done: load product
+E0  #  4:       OUT
+F0  #  5:       HLT
+4E  #  6: cont: STA 14     ; x = x - 1
+1D  #  7:       LDA 13
+2F  #  8:       ADD 15     ; product += y
+4D  #  9:       STA 13
+60  # 10:       JMP 0
+@12
+01  # 12: one
+00  # 13: product
+03  # 14: x
+05  # 15: y

@@ -1,0 +1,12 @@
+# Count up by 3 until overflow, then back down to 0, forever.
+# Never halts: run with --max-steps.
+E0  # 0: up:   OUT
+2F  # 1:       ADD 15
+74  # 2:       JC 4
+60  # 3:       JMP 0
+3F  # 4: down: SUB 15
+E0  # 5:       OUT
+80  # 6:       JZ 0
+64  # 7:       JMP 4
+@15
+03  # 15: step
